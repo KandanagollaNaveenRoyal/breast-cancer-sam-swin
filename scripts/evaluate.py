@@ -90,7 +90,29 @@ print("Evaluation complete!")
 # =========================
 print("\nClassification Report:\n")
 print(classification_report(all_labels, all_preds, target_names=class_names))
+# =========================
+# PRECISION / RECALL / F1 PLOT
+# =========================
+from sklearn.metrics import precision_recall_fscore_support
 
+precision, recall, f1, _ = precision_recall_fscore_support(all_labels, all_preds)
+
+x = np.arange(len(class_names))
+
+plt.figure()
+plt.bar(x - 0.2, precision, width=0.2, label="Precision")
+plt.bar(x, recall, width=0.2, label="Recall")
+plt.bar(x + 0.2, f1, width=0.2, label="F1")
+
+plt.xticks(x, class_names, rotation=45)
+plt.legend()
+plt.title("Precision / Recall / F1 Score")
+
+plt.tight_layout()
+plt.savefig("outputs/plots/metrics.png")
+plt.close()
+
+print("✅ Metrics plot saved")
 # =========================
 # CONFUSION MATRIX
 # =========================
