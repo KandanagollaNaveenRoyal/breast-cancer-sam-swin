@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pth
+dataset/
+dataset_patches/
+data/
+outputs/
+samples/
+old_code/
+.env
