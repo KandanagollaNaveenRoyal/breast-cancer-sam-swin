@@ -14,5 +14,4 @@ plt.xticks(rotation=45)
 plt.title("Dataset Distribution")
 plt.savefig("outputs/plots/data_distribution.png")
 plt.close()
-
 print("✅ Data distribution saved")
