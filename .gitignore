@@ -9,3 +9,7 @@ outputs/*
 samples/
 old_code/
 .env
+.vscode/
+.DS_Store
+outputs/
+*.pth
